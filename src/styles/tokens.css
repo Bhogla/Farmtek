@@ -1,0 +1,200 @@
+/* Farmtek Solar Pvt Ltd — brand token layer
+   Same structure as the parent-company (Dev Bhoomi) system.
+   Tailwind v4 CSS-first config. Palette derived from the Farmtek logo:
+   red wordmark, sun-yellow, blue panel sweep — remapped to a warm
+   peach canvas with red for action, per client direction. */
+
+@theme {
+  /* Palette — warm peach canvas, Farmtek red for action, sun-yellow single accent. */
+  --color-farmtek-red:      #E4211B;   /* CTAs, featured cards, links */
+  --color-farmtek-red-deep: #B3160F;   /* hover / pressed */
+  --color-sun:              #F5B301;   /* single-use accent (dark bands only) */
+  --color-panel-blue:       #1B6FB5;   /* logo blue — used sparingly for detail */
+  --color-ink:              #241611;   /* deep warm charcoal — text + dark bands */
+  --color-ink-2:            #33201A;   /* lifted dark band / panels */
+  --color-ink-muted:        #8A7A72;   /* secondary text */
+  --color-peach:            #FBEBE2;   /* warm page canvas */
+  --color-peach-soft:       #F6D8C7;   /* soft peach fills */
+  --color-surface:          #FBEBE2;   /* page background */
+  --color-surface-raised:   #FFF8F4;   /* cards / raised surfaces */
+
+  /* Type — display face for the architectural headlines, Inter for body.
+     Swap the display face if the client licenses HelveticaNowDisplay. */
+  --font-sans:    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --hairline: rgba(228, 33, 27, 0.12);
+  --hairline-strong: rgba(36, 22, 17, 0.14);
+  --hairline-dark: rgba(251, 235, 226, 0.14);
+
+  /* Semantic z-index scale — never arbitrary 9999s. */
+  --z-float: 30;
+  --z-sticky: 40;
+  --z-nav: 50;
+  --z-backdrop: 60;
+  --z-menu: 70;
+
+  /* Motion — a single exponential ease-out shared across the system. */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  font-size: 18px;
+  line-height: 1.61;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-farmtek-red);
+  color: #fff;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Display headings share tight tracking + balanced wrapping. */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ── Kicker: the one deliberate eyebrow system, marker + label ────────────
+   A short rule leads every kicker so it reads as a named brand device,
+   not a generic tracked label. Red on light, sun-yellow on dark bands. */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-farmtek-red);
+}
+.kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+  flex: none;
+}
+.kicker--dark { color: var(--color-sun); }
+.kicker--center { justify-content: center; }
+
+/* ── Buttons: full-pill actions. No shadow; state via color shift. ──────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out-quint),
+    color 0.25s var(--ease-out-quint),
+    border-color 0.25s var(--ease-out-quint),
+    transform 0.25s var(--ease-out-quint);
+}
+.btn:active { transform: translateY(1px); }
+.btn .btn-arrow { transition: transform 0.3s var(--ease-out-quint); }
+.btn:hover .btn-arrow { transform: translateX(3px); }
+
+.btn-primary { background: var(--color-farmtek-red); color: #fff; }
+.btn-primary:hover { background: var(--color-farmtek-red-deep); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.btn-outline:hover { background: var(--color-ink); color: var(--color-peach); }
+
+/* On the red featured card: solid peach fill, ink text. */
+.btn-light { background: var(--color-surface-raised); color: var(--color-ink); }
+.btn-light:hover { background: var(--color-ink); color: var(--color-peach); }
+
+/* On the red featured card: bordered, stays within the red. */
+.btn-on-red {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+.btn-on-red:hover { background: #fff; color: var(--color-farmtek-red); box-shadow: none; }
+
+/* On dark bands the outline inverts to peach. */
+.btn-outline-dark {
+  background: transparent;
+  color: var(--color-peach);
+  box-shadow: inset 0 0 0 1.5px rgba(251, 235, 226, 0.4);
+}
+.btn-outline-dark:hover { background: var(--color-peach); color: var(--color-ink); }
+
+/* ── Animated text link underline (footer, nav, inline). ────────────────── */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s var(--ease-out-quint);
+  padding-bottom: 1px;
+}
+.link-underline:hover { background-size: 100% 1.5px; }
+
+/* ── Form fields ────────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  background: var(--color-surface-raised);
+  border: 1.5px solid var(--hairline-strong);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.2s var(--ease-out-quint),
+    background-color 0.2s var(--ease-out-quint);
+}
+.field::placeholder { color: var(--color-ink-muted); }
+.field:hover { border-color: rgba(36, 22, 17, 0.28); }
+.field:focus {
+  outline: none;
+  border-color: var(--color-farmtek-red);
+  background: #fff;
+}
+
+/* Hero object float — reserves the space for the render/video added later. */
+@keyframes farmtek-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+.hero-float { animation: farmtek-float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-float { animation: none; }
+}
+
+/* Quality floor: visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-farmtek-red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
