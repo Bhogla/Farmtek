@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Menu, X, ArrowUpRight, Search } from "lucide-react";
 import { nav } from "../data/company";
@@ -8,6 +8,23 @@ export function TopBar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Publish the real header height as --nav-height so the hero's pull-up and
+  // top padding always cancel out, at every breakpoint / device chrome.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const publish = () =>
+      document.documentElement.style.setProperty(
+        "--nav-height",
+        `${el.offsetHeight}px`,
+      );
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Border + solid backdrop appear once the page moves.
   useEffect(() => {
@@ -30,6 +47,7 @@ export function TopBar() {
 
   return (
     <header
+      ref={headerRef}
       className={cx(
         "sticky top-0 w-full transition-colors duration-300",
         "border-b",
@@ -46,11 +64,11 @@ export function TopBar() {
           aria-label="Farmtek Solar — home"
         >
           <img
-            src="/assets/logo/farmtek-logo.png"
-            alt="Farmtek Solar logo"
-            className="h-11 w-auto"
-            width={84}
-            height={44}
+            src="/assets/logo/logo.svg"
+            alt="Farmtek Solar"
+            className="h-14 w-auto"
+            width={107}
+            height={56}
           />
         </Link>
 

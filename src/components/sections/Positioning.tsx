@@ -1,8 +1,7 @@
 import { Section } from "../ui/Section";
 import { Kicker } from "../ui/Kicker";
-import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal";
+import { Reveal } from "../ui/Reveal";
 import { positioning } from "../../data/home";
-import { company } from "../../data/company";
 
 export function Positioning() {
   return (
@@ -27,23 +26,8 @@ export function Positioning() {
           </p>
         </Reveal>
       </div>
-
-      {/* Product-line strip — one roof, four lines */}
-      <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--hairline-dark)] bg-[var(--hairline-dark)] sm:grid-cols-4">
-        {company.productLines.map((line, i) => (
-          <RevealItem
-            key={line}
-            className="flex items-center gap-3 bg-ink px-5 py-6"
-          >
-            <span className="tnum font-display text-sm font-semibold text-sun">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="font-display text-[1.05rem] font-semibold text-peach">
-              {line}
-            </span>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+      {/* The four product-line tiles that used to sit here now live once, in the
+          new <Products /> section (dedup per the homepage expansion brief). */}
     </Section>
   );
 }

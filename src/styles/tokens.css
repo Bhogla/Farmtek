@@ -29,6 +29,11 @@
   --hairline-strong: rgba(36, 22, 17, 0.14);
   --hairline-dark: rgba(251, 235, 226, 0.14);
 
+  /* Live header height — TopBar measures the real <header> and overwrites this
+     on mount/resize. The fallback matches the current 72px row + 1px border so
+     the hero's pull-up/padding cancel even before JS runs. */
+  --nav-height: 73px;
+
   /* Semantic z-index scale — never arbitrary 9999s. */
   --z-float: 30;
   --z-sticky: 40;
