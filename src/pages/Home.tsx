@@ -1,5 +1,6 @@
 import { Hero, sageField } from "../components/sections/Hero";
 import { TrustStrip } from "../components/sections/TrustStrip";
+import { MarqueeScroller } from "../components/MarqueeScroller";
 import { Products } from "../components/sections/Products";
 import { SavingsCalculator } from "../components/sections/SavingsCalculator";
 import { Positioning } from "../components/sections/Positioning";
@@ -34,6 +35,7 @@ export function Home() {
         <Hero />
       </div>
       <TrustStrip />
+      <MarqueeScroller />
       <Products />
       <SavingsCalculator />
       <Positioning />

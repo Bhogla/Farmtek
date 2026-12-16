@@ -180,6 +180,15 @@ body {
   background: #fff;
 }
 
+/* Marquee scroller — continuous horizontal scroll, paused on reduced motion. */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+
 /* Hero object float — reserves the space for the render/video added later. */
 @keyframes farmtek-float {
   0%, 100% { transform: translateY(0); }

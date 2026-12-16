@@ -4,6 +4,9 @@ import { Kicker } from "../components/ui/Kicker";
 import { Reveal, RevealGroup, RevealItem } from "../components/ui/Reveal";
 import { FeatureGrid } from "../components/ui/FeatureGrid";
 import { FeaturedCta } from "../components/sections/FeaturedCta";
+import { LeadershipSection } from "../components/sections/LeaderProfile";
+import { Recognition } from "../components/sections/Recognition";
+import { Gallery } from "../components/sections/Gallery";
 import { about } from "../data/pages";
 import { company } from "../data/company";
 
@@ -78,6 +81,10 @@ export function About() {
           </Reveal>
         </div>
       </Section>
+
+      <LeadershipSection />
+      <Recognition />
+      <Gallery />
 
       <FeaturedCta
         headline={about.cta.headline}
