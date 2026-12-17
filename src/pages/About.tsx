@@ -75,9 +75,11 @@ export function About() {
             <p className="max-w-[58ch] text-[1.125rem] leading-relaxed text-ink/80 [text-wrap:pretty]">
               {about.mission.body}
             </p>
-            <p className="max-w-[58ch] border-l-0 text-[0.95rem] italic text-ink-muted">
-              {about.mission.placeholder}
-            </p>
+            {import.meta.env.DEV && (
+              <p className="max-w-[58ch] border-l-0 text-[0.95rem] italic text-ink-muted">
+                {about.mission.placeholder}
+              </p>
+            )}
           </Reveal>
         </div>
       </Section>

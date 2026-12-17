@@ -9,6 +9,16 @@ import { contactPage } from "../data/pages";
 
 const telHref = (p: string) => `tel:${p.replace(/[^+\d]/g, "")}`;
 
+function EmailDisplay({ email }: { email: string }) {
+  const [local, domain] = email.split("@");
+  return (
+    <>
+      {local}
+      <wbr />@{domain}
+    </>
+  );
+}
+
 export function Contact() {
   return (
     <>
@@ -36,17 +46,17 @@ export function Contact() {
                 <Phone size={22} className="mt-0.5 flex-none text-farmtek-red" aria-hidden />
                 <div>
                   <p className="font-display text-sm font-semibold text-ink-muted">Phone</p>
-                  <p className="mt-1 flex flex-col gap-1">
+                  <div className="mt-1 flex flex-col gap-2">
                     {company.phones.map((p) => (
                       <a
                         key={p}
                         href={telHref(p)}
-                        className="link-underline tnum w-fit text-[1.1rem] text-ink hover:text-farmtek-red"
+                        className="link-underline tnum inline-flex min-h-[44px] w-fit items-center text-[1.1rem] text-ink hover:text-farmtek-red"
                       >
                         {p}
                       </a>
                     ))}
-                  </p>
+                  </div>
                 </div>
               </li>
 
@@ -56,27 +66,31 @@ export function Contact() {
                   <p className="font-display text-sm font-semibold text-ink-muted">Email</p>
                   <a
                     href={`mailto:${company.email}`}
-                    className="link-underline mt-1 block break-all text-[1.1rem] text-ink hover:text-farmtek-red"
+                    className="link-underline mt-1 inline-flex min-h-[44px] items-center text-[1.1rem] text-ink hover:text-farmtek-red max-sm:text-[1rem]"
                   >
-                    {company.email}
+                    <EmailDisplay email={company.email} />
                   </a>
                 </div>
               </li>
 
-              <li className="flex items-start gap-4 py-5">
-                <Clock size={22} className="mt-0.5 flex-none text-ink-muted" aria-hidden />
-                <div>
-                  <p className="font-display text-sm font-semibold text-ink-muted">Hours</p>
-                  <p className="mt-1 text-[0.95rem] italic text-ink-muted">
-                    {contactPage.hoursPlaceholder}
-                  </p>
-                </div>
-              </li>
+              {import.meta.env.DEV && (
+                <li className="flex items-start gap-4 py-5">
+                  <Clock size={22} className="mt-0.5 flex-none text-ink-muted" aria-hidden />
+                  <div>
+                    <p className="font-display text-sm font-semibold text-ink-muted">Hours</p>
+                    <p className="mt-1 text-[0.95rem] italic text-ink-muted">
+                      {contactPage.hoursPlaceholder}
+                    </p>
+                  </div>
+                </li>
+              )}
             </ul>
 
-            <p className="mt-6 text-[0.9rem] italic text-ink-muted">
-              {contactPage.mapPlaceholder}
-            </p>
+            {import.meta.env.DEV && (
+              <p className="mt-6 text-[0.9rem] italic text-ink-muted">
+                {contactPage.mapPlaceholder}
+              </p>
+            )}
           </Reveal>
 
           {/* Form */}

@@ -11,12 +11,13 @@ import {
 import { Section } from "../ui/Section";
 import { Kicker } from "../ui/Kicker";
 import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal";
-import { PlaceholderImg } from "../ui/PlaceholderImg";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { products } from "../../data/products";
 import { productSpecs } from "../../data/homeSections";
+import { productPhotos } from "../../data/images";
+import type { ImageAsset } from "../../data/images";
 import { cx } from "../../lib/cx";
 
-/** Icons per product slug — reused from the hero's tile set. */
 const iconBySlug: Record<string, LucideIcon> = {
   "mounting-structures": PanelsTopLeft,
   "acdb-dcdb": Zap,
@@ -24,11 +25,13 @@ const iconBySlug: Record<string, LucideIcon> = {
   "custom-fabrication": Wrench,
 };
 
-/**
- * NEW — Products (expanded). The ONE canonical home for the four product lines
- * (the duplicate strip in "Why Farmtek" is removed). Four tiles up top, then an
- * alternating image + spec block per product with a spec-sheet download.
- */
+const photoBySlug: Record<string, ImageAsset> = {
+  "mounting-structures": productPhotos.mountingStructures,
+  "acdb-dcdb": productPhotos.acdbDcdb,
+  lighting: productPhotos.lighting,
+  "custom-fabrication": productPhotos.customFabrication,
+};
+
 export function Products() {
   return (
     <Section tone="light" id="products">
@@ -40,7 +43,7 @@ export function Products() {
       </Reveal>
 
       {/* Four product tiles */}
-      <RevealGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <RevealGroup className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
         {products.map((p) => {
           const Icon = iconBySlug[p.slug] ?? PanelsTopLeft;
           return (
@@ -73,21 +76,27 @@ export function Products() {
       <div className="mt-16 flex flex-col gap-14 sm:mt-20 sm:gap-20">
         {productSpecs.map((prod, i) => {
           const flip = i % 2 === 1;
+          const photo = photoBySlug[prod.slug];
           return (
             <Reveal key={prod.slug}>
               <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                {/* PLACEHOLDER: client to replace — {prod.alt} */}
                 <div
                   className={cx(
                     "aspect-[4/3] overflow-hidden rounded-2xl bg-peach-soft",
                     flip && "lg:order-2",
                   )}
                 >
-                  <PlaceholderImg
-                    photoId={prod.photoId}
-                    alt={prod.alt}
-                    className="transition-transform duration-500 hover:scale-[1.03]"
-                  />
+                  {photo ? (
+                    <ResponsiveImage
+                      {...photo}
+                      sizes="(min-width: 1248px) 560px, (min-width: 768px) 50vw, calc(100vw - 48px)"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-ink-muted">
+                      Image coming soon
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -102,9 +111,9 @@ export function Products() {
                     {prod.specs.map((s) => (
                       <div
                         key={s.label}
-                        className="grid grid-cols-[minmax(0,9rem)_1fr] gap-4 py-3 sm:grid-cols-[minmax(0,11rem)_1fr]"
+                        className="flex flex-col gap-1 py-3 sm:grid sm:grid-cols-[minmax(0,11rem)_1fr] sm:gap-4"
                       >
-                        <dt className="text-[0.9rem] font-semibold uppercase tracking-[0.04em] text-ink/55">
+                        <dt className="text-[0.8rem] font-semibold uppercase tracking-[0.04em] text-ink/55 sm:text-[0.9rem]">
                           {s.label}
                         </dt>
                         <dd className="text-[0.98rem] leading-snug text-ink">
@@ -114,7 +123,6 @@ export function Products() {
                     ))}
                   </dl>
 
-                  {/* PLACEHOLDER: link to the {prod.name} spec-sheet PDF (currently #) */}
                   <a
                     href={prod.pdf}
                     className="btn btn-outline mt-7 text-[0.95rem]"

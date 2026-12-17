@@ -32,7 +32,7 @@ export function Certifications() {
               <span className="font-display text-[1.25rem] font-extrabold tracking-[-0.01em] text-ink/70">
                 {c.name}
               </span>
-              <span className="text-[0.72rem] leading-snug text-ink/45">
+              <span className="text-[0.8125rem] leading-snug text-ink/45">
                 {c.note}
               </span>
             </RevealItem>

@@ -1,28 +1,39 @@
 import { Section } from "../ui/Section";
 import { Kicker } from "../ui/Kicker";
 import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal";
-import { PlaceholderImg } from "../ui/PlaceholderImg";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { manufacturingSection as m } from "../../data/homeSections";
+import { manufacturingPhotos } from "../../data/images";
 
-/** NEW — Manufacturing (home section). Dark band: photo collage left, copy +
- *  stat list right. Distinct from the standalone /manufacturing page. */
 export function Manufacturing() {
   return (
     <Section tone="dark" id="manufacturing">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Photo collage */}
         <RevealGroup className="grid grid-cols-2 gap-3">
-          {/* PLACEHOLDER: client to replace — {m.photos[0].alt} */}
           <RevealItem className="col-span-2 aspect-[16/9] overflow-hidden rounded-2xl bg-ink-2">
-            <PlaceholderImg photoId={m.photos[0].photoId} alt={m.photos[0].alt} />
+            <ResponsiveImage
+              {...manufacturingPhotos.floorWide}
+              sizes="(min-width: 1248px) 560px, (min-width: 768px) 50vw, calc(100vw - 48px)"
+              className="h-full w-full object-cover"
+            />
           </RevealItem>
-          {/* PLACEHOLDER: client to replace — {m.photos[1].alt} */}
           <RevealItem className="aspect-square overflow-hidden rounded-2xl bg-ink-2">
-            <PlaceholderImg photoId={m.photos[1].photoId} alt={m.photos[1].alt} width={700} />
+            <ResponsiveImage
+              {...manufacturingPhotos.welding}
+              sizes="(min-width: 1248px) 275px, (min-width: 768px) 25vw, calc(50vw - 30px)"
+              className="h-full w-full object-cover"
+            />
           </RevealItem>
-          {/* PLACEHOLDER: client to replace — {m.photos[2].alt} */}
           <RevealItem className="aspect-square overflow-hidden rounded-2xl bg-ink-2">
-            <PlaceholderImg photoId={m.photos[2].photoId} alt={m.photos[2].alt} width={700} />
+            <ResponsiveImage
+              {...manufacturingPhotos.boardAssembly}
+              sizes="(min-width: 1248px) 275px, (min-width: 768px) 25vw, calc(50vw - 30px)"
+              className="h-full w-full object-cover"
+            />
+          </RevealItem>
+          <RevealItem className="col-span-2">
+            <p className="mt-1 text-[0.78rem] text-ink-muted">Representative images.</p>
           </RevealItem>
         </RevealGroup>
 
@@ -44,7 +55,7 @@ export function Manufacturing() {
             </p>
           </Reveal>
 
-          <RevealGroup className="mt-10 grid grid-cols-3 gap-6 border-t border-[var(--hairline-dark)] pt-8">
+          <RevealGroup className="mt-10 grid grid-cols-1 gap-6 border-t border-[var(--hairline-dark)] pt-8 min-[480px]:grid-cols-3">
             {m.stats.map((s) => (
               <RevealItem key={s.label}>
                 <div className="tnum font-display text-[clamp(20px,2.4vw,28px)] font-extrabold leading-none tracking-[-0.02em] text-sun">

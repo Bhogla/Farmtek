@@ -2,6 +2,8 @@
    Kept separate from components — same pattern as the parent site.
    [PLACEHOLDER] markers are preserved verbatim from the content files. */
 
+import { headerBanners } from "./images";
+
 export type Feature = { title: string; body: string };
 export type Stat = { label: string; value: string };
 
@@ -12,6 +14,7 @@ export const about = {
     headline: "A solar manufacturer built for scale.",
     intro:
       "Farmtek Solar Pvt Ltd is a Dehradun-based solar manufacturing company focused on the commercial and industrial segment. We produce the core hardware behind large solar installations — structures, power distribution boards and lighting — so developers and EPCs get reliable components from a single, accountable source.",
+    banner: headerBanners.about,
   },
   approachEyebrow: "Our approach",
   approach: [
@@ -49,6 +52,7 @@ export const productsPage = {
     headline: "Four product lines, one supplier.",
     intro:
       "The essential hardware for a commercial or industrial solar plant — engineered, produced and supplied by Farmtek.",
+    banner: headerBanners.products,
   },
   quality: {
     eyebrow: "Quality",
@@ -70,6 +74,7 @@ export const projectsPage = {
     headline: "Made for the big projects.",
     intro:
       "C&I solar is where Farmtek is built to compete. Large rooftops, ground mounts and captive plants need hardware that arrives on time, fits precisely and holds up for decades. That's the standard we manufacture to.",
+    banner: headerBanners.projects,
   },
   whyEyebrow: "Why Farmtek for C&I",
   why: [
@@ -117,6 +122,7 @@ export const manufacturingPage = {
     headline: "Everything under one roof.",
     intro:
       "From raw metal to finished distribution boards, Farmtek keeps production in-house — which means tighter quality control and lead times you can plan around.",
+    banner: headerBanners.manufacturing,
   },
   produceEyebrow: "What we produce",
   produce: [
@@ -169,6 +175,7 @@ export const contactPage = {
     eyebrow: "Contact",
     headline: "Talk to Farmtek.",
     intro: "Tell us about your project and we'll get back to you.",
+    banner: headerBanners.contact,
   },
   hoursPlaceholder: "[PLACEHOLDER] Business hours — to be added if applicable.",
   mapPlaceholder: "[PLACEHOLDER] Google Maps embed — to be added if wanted.",

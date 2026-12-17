@@ -132,48 +132,50 @@ export function Gallery() {
             }}
             className="absolute inset-0 h-full w-full object-cover"
           />
-
-          <div className="absolute bottom-4 right-4 z-10 flex gap-2">
-            <button
-              type="button"
-              aria-label="Previous photo"
-              onClick={() => paginate(-1)}
-              className={btn}
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next photo"
-              onClick={() => paginate(1)}
-              className={btn}
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-2">
-          {galleryImages.map((img, i) => {
-            const active = i === index;
-            return (
-              <button
-                key={img.id}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Show photo ${i + 1} of ${N}`}
-                aria-current={active ? "true" : undefined}
-                className="flex h-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-farmtek-red"
-              >
-                <span
-                  className={cx(
-                    "h-2 rounded-full transition-all duration-300",
-                    active ? "w-8 bg-farmtek-red" : "w-2 bg-ink/20",
-                  )}
-                />
-              </button>
-            );
-          })}
+        {/* Controls: arrows + dots, all below the image */}
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            aria-label="Previous photo"
+            onClick={() => paginate(-1)}
+            className={btn}
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {galleryImages.map((img, i) => {
+              const active = i === index;
+              return (
+                <button
+                  key={img.id}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Show photo ${i + 1} of ${N}`}
+                  aria-current={active ? "true" : undefined}
+                  className="flex h-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-farmtek-red"
+                >
+                  <span
+                    className={cx(
+                      "h-2 rounded-full transition-all duration-300",
+                      active ? "w-8 bg-farmtek-red" : "w-2 bg-ink/20",
+                    )}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            aria-label="Next photo"
+            onClick={() => paginate(1)}
+            className={btn}
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
 
         <p className="sr-only" aria-live="polite">

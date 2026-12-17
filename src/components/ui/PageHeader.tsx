@@ -1,5 +1,7 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { Kicker } from "./Kicker";
+import { ResponsiveImage } from "./ResponsiveImage";
+import type { ImageAsset } from "../../data/images";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const container: Variants = {
@@ -11,15 +13,17 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
 };
 
-/** Inner-page header: kicker + large display headline + intro. Animates on mount. */
+/** Inner-page header: kicker + large display headline + intro + optional banner. */
 export function PageHeader({
   eyebrow,
   headline,
   intro,
+  banner,
 }: {
   eyebrow: string;
   headline: string;
   intro: string;
+  banner?: ImageAsset;
 }) {
   const reduce = useReducedMotion();
   const initial = reduce ? "show" : "hidden";
@@ -47,6 +51,21 @@ export function PageHeader({
         >
           {intro}
         </motion.p>
+
+        {banner && (
+          <motion.div
+            variants={item}
+            className="mt-10 overflow-hidden rounded-2xl"
+          >
+            <ResponsiveImage
+              {...banner}
+              sizes="(min-width: 1248px) 1200px, calc(100vw - 48px)"
+              priority
+              className="h-full w-full object-cover aspect-[21/9] max-sm:aspect-[16/10]"
+              style={banner.objectPosition ? { objectPosition: banner.objectPosition } : undefined}
+            />
+          </motion.div>
+        )}
       </motion.div>
     </section>
   );

@@ -53,9 +53,9 @@ export function SavingsCalculator() {
 
   const results = [
     { label: "Recommended system size", value: `${r.sizeKW} kW` },
-    { label: "Estimated annual savings", value: `₹ ${inr(r.annualSavings)}` },
+    { label: "Estimated annual savings", value: `₹ ${inr(r.annualSavings)}` },
     { label: "Payback period", value: `${r.payback.toFixed(1)} yrs` },
-    { label: "25-year net savings", value: `₹ ${inr(r.net25)}` },
+    { label: "25-year net savings", value: `₹ ${inr(r.net25)}` },
     { label: "CO₂ offset", value: `${r.co2.toFixed(1)} t/yr` },
   ];
 
@@ -135,18 +135,18 @@ export function SavingsCalculator() {
 
           {/* Results — dark panel, sun-accented numbers */}
           <div className="flex flex-col justify-between bg-ink p-7 sm:p-10">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-7">
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-7 min-[400px]:grid-cols-2">
               {results.map((res, i) => (
-                <div key={res.label} className={i === 0 ? "col-span-2" : ""}>
+                <div key={res.label} className={i === 0 ? "min-[400px]:col-span-2" : ""}>
                   <dt className="text-[0.82rem] font-medium leading-snug text-peach/60">
                     {res.label}
                   </dt>
                   <dd
                     className={
-                      "tnum mt-1 font-display font-extrabold tracking-[-0.02em] text-sun " +
+                      "tnum mt-1 whitespace-nowrap font-display font-extrabold tracking-[-0.02em] text-sun " +
                       (i === 0
-                        ? "text-[clamp(34px,5vw,48px)] leading-none"
-                        : "text-[clamp(22px,3vw,30px)] leading-none")
+                        ? "text-[clamp(30px,5vw,48px)] leading-none"
+                        : "text-[clamp(20px,3vw,30px)] leading-none")
                     }
                   >
                     {res.value}

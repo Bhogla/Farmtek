@@ -4,11 +4,11 @@ import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal";
 import { CountUp } from "../ui/CountUp";
 import { impactStats } from "../../data/homeSections";
 
-/** NEW — Impact: large count-up numbers on a dark band. Animates on scroll-in
- *  (respects reduced motion via CountUp). Values are PLACEHOLDER. */
 export function ImpactStats() {
+  const total = impactStats.length;
+
   return (
-    <Section tone="dark" id="impact">
+    <Section tone="dark" id="impact" className="max-md:hidden">
       <Reveal className="mb-12 max-w-[46ch]">
         <Kicker tone="dark" className="mb-5">
           Impact
@@ -19,8 +19,11 @@ export function ImpactStats() {
       </Reveal>
 
       <RevealGroup className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
-        {impactStats.map((s) => (
-          <RevealItem key={s.label}>
+        {impactStats.map((s, i) => (
+          <RevealItem
+            key={s.label}
+            className={i === total - 1 && total % 2 !== 0 ? "col-span-2 sm:col-span-1" : ""}
+          >
             <CountUp
               value={s.value}
               prefix={s.prefix}

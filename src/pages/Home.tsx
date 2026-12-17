@@ -34,8 +34,8 @@ export function Home() {
       >
         <Hero />
       </div>
-      <TrustStrip />
       <MarqueeScroller />
+      <TrustStrip />
       <Products />
       <SavingsCalculator />
       <Positioning />

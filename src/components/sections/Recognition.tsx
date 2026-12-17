@@ -179,7 +179,7 @@ function AwardCard({
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {lbImages.length > 1 && (
-            <span className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2 py-0.5 text-[0.625rem] text-white/80 backdrop-blur-sm">
+            <span className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2 py-0.5 text-[0.75rem] text-white/80 backdrop-blur-sm">
               +{lbImages.length - 1} more
             </span>
           )}
@@ -189,10 +189,10 @@ function AwardCard({
           <p className="text-[0.8125rem] font-semibold leading-snug text-ink">
             {award.title}
           </p>
-          <p className="text-[0.6875rem] leading-snug text-ink-muted">
+          <p className="text-[0.8125rem] leading-snug text-ink-muted">
             {award.givenBy}
           </p>
-          <p className="mt-0.5 text-[0.6875rem] text-ink-muted/70">
+          <p className="mt-0.5 text-[0.8125rem] text-ink-muted/70">
             {award.recipient} · {award.date}
           </p>
         </div>
@@ -228,7 +228,7 @@ export function Recognition() {
       <Reveal>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[1fr_1fr] lg:gap-6">
           <AwardCard award={featured} featured />
-          <div className="grid grid-cols-2 gap-5 lg:gap-6">
+          <div className="grid grid-cols-1 gap-5 min-[640px]:grid-cols-2 lg:gap-6">
             {rest.map((award) => (
               <AwardCard key={award.id} award={award} />
             ))}

@@ -6,15 +6,26 @@ import { Reveal, RevealGroup, RevealItem } from "../components/ui/Reveal";
 import { ButtonLink } from "../components/ui/Button";
 import { ProductCard } from "../components/ProductCard";
 import { FeaturedCta } from "../components/sections/FeaturedCta";
+import { ResponsiveImage } from "../components/ui/ResponsiveImage";
 import { products } from "../data/products";
+import { productPhotos } from "../data/images";
+import type { ImageAsset } from "../data/images";
 
-const cleanSpec = (s: string) => s.replace(/\[PLACEHOLDER\]\s*/g, "").trim();
+const photoBySlug: Record<string, ImageAsset> = {
+  "mounting-structures": productPhotos.mountingStructures,
+  "acdb-dcdb": productPhotos.acdbDcdb,
+  lighting: productPhotos.lighting,
+  "custom-fabrication": productPhotos.customFabrication,
+};
+
 const isPending = (s: string) => s.includes("[PLACEHOLDER]");
+const cleanSpec = (s: string) => s.replace(/\[PLACEHOLDER\]\s*/g, "").trim();
 
 export function ProductDetail() {
   const { slug } = useParams();
   const product = products.find((p) => p.slug === slug);
   const others = products.filter((p) => p.slug !== slug);
+  const photo = slug ? photoBySlug[slug] : undefined;
 
   if (!product) {
     return (
@@ -35,6 +46,8 @@ export function ProductDetail() {
       </Section>
     );
   }
+
+  const allPlaceholder = product.specs.every(isPending);
 
   return (
     <>
@@ -67,35 +80,64 @@ export function ProductDetail() {
               </div>
             </Reveal>
 
-            {/* Specifications panel */}
-            <Reveal delay={0.1}>
-              <div className="rounded-2xl bg-ink p-8 text-peach sm:p-10">
-                <Kicker tone="dark" className="mb-6">
-                  Specifications
-                </Kicker>
-                <ul className="flex flex-col">
-                  {product.specs.map((s) => (
-                    <li
-                      key={s}
-                      className="flex flex-col gap-2 border-b border-[var(--hairline-dark)] py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                    >
-                      <span className="text-[1rem] text-peach/90">
-                        {cleanSpec(s)}
-                      </span>
-                      {isPending(s) && (
-                        <span className="w-fit flex-none rounded-full bg-ink-2 px-3 py-1 font-display text-[0.7rem] font-semibold uppercase tracking-wider text-sun">
-                          To be confirmed
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 text-[0.9rem] leading-relaxed text-ink-muted">
-                  Detailed specifications are supplied on request and confirmed
-                  against your project requirement.
-                </p>
-              </div>
-            </Reveal>
+            <div className="flex flex-col gap-8">
+              {photo && (
+                <Reveal delay={0.05}>
+                  <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-peach-soft">
+                    <ResponsiveImage
+                      {...photo}
+                      sizes="(min-width: 1248px) 500px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </Reveal>
+              )}
+
+              <Reveal delay={0.1}>
+                <div className="rounded-2xl bg-ink p-8 text-peach sm:p-10">
+                  <Kicker tone="dark" className="mb-6">
+                    Specifications
+                  </Kicker>
+
+                  {allPlaceholder ? (
+                    <>
+                      <p className="text-[1rem] leading-relaxed text-peach/80">
+                        Detailed specifications are shared on request for your project.
+                      </p>
+                      <div className="mt-6">
+                        <ButtonLink to="/contact" variant="primary" arrow>
+                          Discuss your requirement
+                        </ButtonLink>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <ul className="flex flex-col">
+                        {product.specs.map((s) => (
+                          <li
+                            key={s}
+                            className="flex flex-col gap-2 border-b border-[var(--hairline-dark)] py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                          >
+                            <span className="text-[1rem] text-peach/90">
+                              {cleanSpec(s)}
+                            </span>
+                            {isPending(s) && (
+                              <span className="w-fit flex-none rounded-full bg-ink-2 px-3 py-1 font-display text-[0.7rem] font-semibold uppercase tracking-wider text-sun">
+                                To be confirmed
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-6 text-[0.9rem] leading-relaxed text-ink-muted">
+                        Detailed specifications are supplied on request and confirmed
+                        against your project requirement.
+                      </p>
+                    </>
+                  )}
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -108,7 +150,6 @@ export function ProductDetail() {
         <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((p) => (
             <RevealItem key={p.slug}>
-              {/* Force the raised card style even if another product is featured */}
               <ProductCard product={{ ...p, featured: false }} />
             </RevealItem>
           ))}

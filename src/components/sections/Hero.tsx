@@ -25,14 +25,8 @@ const item: Variants = {
  *  Kept warm/light — never a full-scene darken — so the airy feel survives. */
 const veilLeft =
   "linear-gradient(90deg, rgba(250,244,238,0.92) 0%, rgba(250,244,238,0.74) 22%, rgba(250,244,238,0.44) 42%, rgba(250,244,238,0.12) 62%, rgba(250,244,238,0) 76%)";
-// Mobile-only wash — the SOLE veil below md (veilLeft is desktop-only), so it's
-// tuned lighter and fades out by ~88% to keep the subject visible while still
-// backing the dark headline/paragraph at the top.
 const veilTopMobile =
   "linear-gradient(180deg, rgba(250,244,238,0.80) 0%, rgba(250,244,238,0.58) 30%, rgba(250,244,238,0.36) 52%, rgba(250,244,238,0.14) 72%, rgba(250,244,238,0) 90%)";
-// Mobile-only wash, bottom-anchored: the paragraph + CTA are now pinned to the
-// hero's bottom edge (see the content layer below), past where veilTopMobile
-// has already faded to clear — this backs them the same way, from the bottom up.
 const veilBottomMobile =
   "linear-gradient(0deg, rgba(250,244,238,0.86) 0%, rgba(250,244,238,0.64) 26%, rgba(250,244,238,0.38) 50%, rgba(250,244,238,0.12) 74%, rgba(250,244,238,0) 92%)";
 
@@ -100,7 +94,7 @@ export function Hero() {
           zero gap (subline keeps its own md:mt-6), reproducing the previous
           single-column, vertically-centred layout exactly. */}
       <motion.div
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1200px] flex-col justify-between px-6 pb-12 pt-[calc(var(--nav-height)_+_0.5rem)] md:justify-center md:pt-[calc(var(--nav-height)_+_1rem)]"
+        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1200px] flex-col justify-between px-6 pb-12 pt-[calc(var(--nav-height)_+_0.25rem)] md:justify-center md:pt-[calc(var(--nav-height)_+_1rem)]"
         variants={container}
         initial={initial}
         animate="show"
@@ -109,18 +103,15 @@ export function Hero() {
         <div className="max-w-[640px]">
           {/* 1 — credential pill */}
           <motion.div variants={item}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/55 px-4 py-2 text-[0.82rem] font-medium text-ink/85 backdrop-blur-sm">
-              <Factory size={16} strokeWidth={1.75} className="text-ink/70" aria-hidden />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/55 px-2.5 py-1.5 text-[0.72rem] font-medium text-ink/85 backdrop-blur-sm md:gap-2 md:px-4 md:py-2 md:text-[0.82rem]">
+              <Factory size={14} strokeWidth={1.75} className="flex-none text-ink/70 md:h-4 md:w-4" aria-hidden />
               {hero.credential}
             </span>
           </motion.div>
 
-          {/* 2 — headline. Sized down from the previous clamp(42,6vw,76) and given
-              more breathing room above/below so the text column stays clear of
-              the 3D model on the right instead of crowding into its roofline. */}
           <motion.h1
             variants={item}
-            className="font-display mt-9 text-[clamp(38px,4.6vw,58px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink"
+            className="mt-4 font-display text-[clamp(26px,7.4vw,30px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink md:mt-9 md:text-[clamp(38px,4.6vw,58px)]"
           >
             <Headline />
           </motion.h1>

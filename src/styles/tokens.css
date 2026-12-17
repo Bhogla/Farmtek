@@ -174,7 +174,7 @@ body {
 }
 .field::placeholder { color: var(--color-ink-muted); }
 .field:hover { border-color: rgba(36, 22, 17, 0.28); }
-.field:focus {
+.field:focus-visible {
   outline: none;
   border-color: var(--color-farmtek-red);
   background: #fff;
@@ -186,7 +186,17 @@ body {
   100% { transform: translateX(-50%); }
 }
 .marquee-track {
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-scroll 60s linear infinite;
+}
+.marquee-band:hover .marquee-track,
+.marquee-band:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-animated { display: block; }
+.marquee-static   { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-animated { display: none !important; }
+  .marquee-static   { display: flex !important; }
 }
 
 /* Hero object float — reserves the space for the render/video added later. */
